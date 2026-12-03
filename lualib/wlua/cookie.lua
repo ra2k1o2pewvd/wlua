@@ -92,7 +92,8 @@ local function get_cookie_table(text_cookie)
 end
 
 function _M.new(self, c)
-    local _cookie = c.req.headers["cookie"]
+    local headers = c.req.headers or {}
+    local _cookie = headers["cookie"]
     return setmetatable({
         _cookie = _cookie,
         _context = c,
